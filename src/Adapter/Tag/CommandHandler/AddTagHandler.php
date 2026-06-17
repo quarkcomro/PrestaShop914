@@ -24,11 +24,27 @@ class AddTagHandler implements AddTagCommandHandlerInterface
 {
     public function handle(AddTagCommand $command): TagId
     {
+        $this->assertTagNameIsSearchable($command->getName());
         $this->assertTagIsNotDuplicate($command);
 
         $tag = $this->createLegacyTagFromCommand($command);
 
         return new TagId((int) $tag->id);
+    }
+
+    /**
+     * Asserts that the tag name can be found by the search engine (not made of special characters only)
+     *
+     * @throws TagConstraintException
+     */
+    protected function assertTagNameIsSearchable(?string $name): void
+    {
+        if (!Validate::isSearchableName((string) $name)) {
+            throw new TagConstraintException(
+                sprintf('Tag "%s" must contain at least one letter or number to be searchable', $name),
+                TagConstraintException::INVALID_NAME
+            );
+        }
     }
 
     /**

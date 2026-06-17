@@ -17,6 +17,7 @@ use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\ValueObject\TagId;
 use Tag;
+use Validate;
 
 #[AsCommandHandler]
 class EditTagHandler implements EditTagCommandHandlerInterface
@@ -52,6 +53,12 @@ class EditTagHandler implements EditTagCommandHandlerInterface
         EditTagCommand $command
     ): void {
         if (null !== $command->getName()) {
+            if (!Validate::isSearchableName($command->getName())) {
+                throw new TagConstraintException(
+                    sprintf('Tag "%s" must contain at least one letter or number to be searchable', $command->getName()),
+                    TagConstraintException::INVALID_NAME
+                );
+            }
             $tag->name = $command->getName();
         }
 

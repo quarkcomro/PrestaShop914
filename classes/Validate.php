@@ -465,6 +465,22 @@ class ValidateCore
     }
 
     /**
+     * Check that a name can actually be found by the search engine.
+     *
+     * A name made of special characters only (e.g. "++++") is entirely stripped during search
+     * indexation, so a product tagged with it could never be found. Such names must contain at
+     * least one letter or number to be considered valid.
+     *
+     * @param string $name Name to validate
+     *
+     * @return bool Validity is ok or not
+     */
+    public static function isSearchableName(string $name): bool
+    {
+        return (bool) preg_match('/[\p{L}\p{N}]/u', (string) $name);
+    }
+
+    /**
      * Check for HTML field validity (no XSS please !).
      *
      * @param string $html HTML field to validate

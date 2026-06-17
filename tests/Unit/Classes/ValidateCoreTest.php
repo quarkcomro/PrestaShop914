@@ -390,4 +390,34 @@ class ValidateCoreTest extends TestCase
             [false, [45, true, 9]],
         ];
     }
+
+    /**
+     * @dataProvider isSearchableNameDataProvider
+     */
+    public function testIsSearchableName(bool $expected, string $input)
+    {
+        $this->assertSame($expected, (bool) Validate::isSearchableName($input));
+    }
+
+    public function isSearchableNameDataProvider(): array
+    {
+        return [
+            // Names with at least one letter or number are searchable
+            [true, 'summer'],
+            [true, '2024'],
+            [true, '+++promo'],
+            [true, 'a'],
+            [true, 'été'],
+            [true, '中文'],
+            // Names made of special characters only can never be found by the search engine
+            [false, '++++'],
+            [false, '----'],
+            [false, '***'],
+            [false, '###'],
+            [false, '+'],
+            [false, '+-*/'],
+            [false, '   '],
+            [false, ''],
+        ];
+    }
 }

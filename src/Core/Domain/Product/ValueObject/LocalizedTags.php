@@ -19,6 +19,12 @@ class LocalizedTags
     public const VALID_TAG_PATTERN = '/^[^<>{}]*$/u';
 
     /**
+     * A tag must contain at least one letter or digit, otherwise it is stripped to nothing by the
+     * search engine indexation and the product can never be found through it.
+     */
+    public const SEARCHABLE_TAG_PATTERN = '/[\p{L}\p{N}]/u';
+
+    /**
      * @var LanguageId
      */
     private $languageId;
@@ -95,6 +101,17 @@ class LocalizedTags
             throw new ProductConstraintException(
                 sprintf(
                     'Invalid product tag "%s" in language with id "%s"',
+                    $tag,
+                    $this->languageId->getValue()
+                ),
+                ProductConstraintException::INVALID_TAG
+            );
+        }
+
+        if (!preg_match(self::SEARCHABLE_TAG_PATTERN, $tag)) {
+            throw new ProductConstraintException(
+                sprintf(
+                    'Invalid product tag "%s" in language with id "%s": a tag must contain at least one letter or number',
                     $tag,
                     $this->languageId->getValue()
                 ),
