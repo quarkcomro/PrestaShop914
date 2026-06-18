@@ -302,3 +302,9 @@ services:
   PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\EditProductFormDataProvider:
     autowire: true
     public: false
+
+  PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\StoreFormDataProvider:
+    autowire: true
+    public: false
+    arguments:
+      $contextShopIds: '@=service("prestashop.adapter.shop.context").getContextListShopID()'
