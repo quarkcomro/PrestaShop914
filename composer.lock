@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "91372d6c72014ad8fed32853a9d486af",
+    "content-hash": "e40b8b6cfa678d813f8c8d58e8c677dc",
     "packages": [
         {
             "name": "api-platform/core",
@@ -5207,16 +5207,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-taxrules-list",
+            "version": "dev-tax-rules-list-endpoint",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_apiresources.git",
-                "reference": "7149efdcee2eb3b84b0a5354e93f679d0c3684ef"
+                "reference": "6de155c5a17ac7b6d89cad959aa6b08c8987af84"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/7149efdcee2eb3b84b0a5354e93f679d0c3684ef",
-                "reference": "7149efdcee2eb3b84b0a5354e93f679d0c3684ef",
+                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/6de155c5a17ac7b6d89cad959aa6b08c8987af84",
+                "reference": "6de155c5a17ac7b6d89cad959aa6b08c8987af84",
                 "shasum": ""
             },
             "require": {
@@ -5296,10 +5296,10 @@
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
             "support": {
-                "source": "https://github.com/PrestaShop/ps_apiresources/tree/taxrules-list",
+                "source": "https://github.com/PrestaShop/ps_apiresources/tree/tax-rules-list-endpoint",
                 "issues": "https://github.com/PrestaShop/ps_apiresources/issues"
             },
-            "time": "2026-06-16T12:25:40+00:00"
+            "time": "2026-06-18T13:07:06+00:00"
         },
         {
             "name": "prestashop/ps_banner",
