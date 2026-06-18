@@ -371,7 +371,7 @@ class CategoryControllerCore extends ProductListingFrontController
              */
             if ($category['id_category'] != $this->category->id
                 && $category['active'] == 1
-                && $category['level_depth'] > $categoryToRedirectTo['level_depth']
+                && ($categoryToRedirectTo === null || $category['level_depth'] > $categoryToRedirectTo['level_depth'])
             ) {
                 $categoryToRedirectTo = $category;
             }
