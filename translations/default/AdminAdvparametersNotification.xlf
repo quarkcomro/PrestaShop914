@@ -987,6 +987,26 @@
         <target>with truncate</target>
         <note>File: src/Adapter/Import/Handler/AbstractImportHandler.php [Line: 310]</note>
       </trans-unit>
+      <trans-unit id="5d3fca4a79f5be5c4c033d6f1fb23bef">
+        <source>This extra property is managed by module &quot;%module%&quot; and cannot be edited from the back office.</source>
+        <target>This extra property is managed by module &quot;%module%&quot; and cannot be edited from the back office.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="341fc30b0b77b9031b3af5e792fa033f">
+        <source>%count% module-owned definition(s) were skipped and cannot be deleted from the back office.</source>
+        <target>%count% module-owned definition(s) were skipped and cannot be deleted from the back office.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="76974e84d16b3ee889478bf760deb0b6">
+        <source>This extra property is managed by a module and cannot be modified from the back office.</source>
+        <target>This extra property is managed by a module and cannot be modified from the back office.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="9c24ee12582d563f5a24444e4c3f82b4">
+        <source>The extra property definition was not found.</source>
+        <target>The extra property definition was not found.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>

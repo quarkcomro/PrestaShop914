@@ -707,6 +707,96 @@
         <target>or</target>
         <note>File: controllers/admin/AdminImportController.php [Line: 960]</note>
       </trans-unit>
+      <trans-unit id="63516ccf290d2c29026e49372588fc26">
+        <source>ObjectModel table name (e.g. product, customer, order).</source>
+        <target>ObjectModel table name (e.g. product, customer, order).</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="6719fa135d15e3a9e1ec09409e5e09da">
+        <source>Identifier used as the column name (e.g. internal_code). Only letters, digits, and underscores.</source>
+        <target>Identifier used as the column name (e.g. internal_code). Only letters, digits, and underscores.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="8db282bbacb665026960e0792359ed0a">
+        <source>common: one value per entity. lang: one value per entity × language. shop: one value per entity × shop.</source>
+        <target>common: one value per entity. lang: one value per entity × language. shop: one value per entity × shop.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="6157d830a73f46b873bfd8f80622bc2d">
+        <source>VARCHAR size for string type only (defaults to 255). Ignored for other types.</source>
+        <target>VARCHAR size for string type only (defaults to 255). Ignored for other types.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="93374083974efdc447b9dff0c649a670">
+        <source>SQL DEFAULT clause value. Leave empty for no default.</source>
+        <target>SQL DEFAULT clause value. Leave empty for no default.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="9801b5b0fd3f6e9dd65fe57fc5414b03">
+        <source>Expose this field in front-office presenters (Smarty templates).</source>
+        <target>Expose this field in front-office presenters (Smarty templates).</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="81580271097c8c46210b6def73caa897">
+        <source>Include this field in Admin API endpoints.</source>
+        <target>Include this field in Admin API endpoints.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="85c0babbcc57c2d021069954534abf59">
+        <source>Show this field in Back-Office entity forms.</source>
+        <target>Show this field in Back-Office entity forms.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="8d00ba1560fd0defac5af937d03d6fce">
+        <source>Mark the BO form field as required.</source>
+        <target>Mark the BO form field as required.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="b15d3d3b1286c0558048cfc81a2f6dde">
+        <source>Translation wording shown as label in BO forms and grids (e.g. &quot;Internal code&quot;).</source>
+        <target>Translation wording shown as label in BO forms and grids (e.g. &quot;Internal code&quot;).</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="11760cb45895447ee908431c7d706b9e">
+        <source>Symfony translation domain for the label wording (e.g. &quot;Admin.Catalog.Feature&quot;).</source>
+        <target>Symfony translation domain for the label wording (e.g. &quot;Admin.Catalog.Feature&quot;).</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="19255a75ba7ff68fd04da7f41d7601ce">
+        <source>Translation wording shown as help text below the BO form field.</source>
+        <target>Translation wording shown as help text below the BO form field.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="405fb020d5b119508ae22b0c885fb0df">
+        <source>Symfony translation domain for the description wording.</source>
+        <target>Symfony translation domain for the description wording.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="8df2e35139405ddf4ce2759b27a708fb">
+        <source>PrestaShop Validate:: method name applied before persistence (e.g. isUrl, isEmail, isAlphaNumeric). Leave empty to skip validation.</source>
+        <target>PrestaShop Validate:: method name applied before persistence (e.g. isUrl, isEmail, isAlphaNumeric). Leave empty to skip validation.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="e74177cfd62cc619b5801c684550f633">
+        <source>Fully-qualified Symfony form type class name to override the default type mapping (e.g. Symfony\Component\Form\Extension\Core\Type\UrlType).</source>
+        <target>Fully-qualified Symfony form type class name to override the default type mapping (e.g. Symfony\Component\Form\Extension\Core\Type\UrlType).</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="3cd562f5509e513f70cef0ee15c0f89f">
+        <source>Dot-notation path within the BO form tree where the field is injected. Append :before or :after to insert next to a sibling field instead of creating a child (e.g. &quot;options.extra_properties&quot; for the product Options tab). Leave empty to inject in the default extra_fields section.</source>
+        <target>Dot-notation path within the BO form tree where the field is injected. Append :before or :after to insert next to a sibling field instead of creating a child (e.g. &quot;options.extra_properties&quot; for the product Options tab). Leave empty to inject in the default extra_fields section.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="1978b25a26b9b14b908d39cf95e627c1">
+        <source>Extra options merged into the Symfony form type constructor, as a JSON object. Example: {&quot;attr&quot;: {&quot;class&quot;: &quot;my-class&quot;}, &quot;row_attr&quot;: {&quot;data-toggle&quot;: &quot;tooltip&quot;}}</source>
+        <target>Extra options merged into the Symfony form type constructor, as a JSON object. Example: {&quot;attr&quot;: {&quot;class&quot;: &quot;my-class&quot;}, &quot;row_attr&quot;: {&quot;data-toggle&quot;: &quot;tooltip&quot;}}</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="5c8985446d6d3219911a0e1a69f98455">
+        <source>JSON array of grid placement entries. Each entry: &quot;gridId&quot;, &quot;gridId.columnId&quot;, &quot;gridId.columnId:before&quot;, or &quot;gridId.columnId:after&quot;. Example: [&quot;product.reference:after&quot;].</source>
+        <target>JSON array of grid placement entries. Each entry: &quot;gridId&quot;, &quot;gridId.columnId&quot;, &quot;gridId.columnId:before&quot;, or &quot;gridId.columnId:after&quot;. Example: [&quot;product.reference:after&quot;].</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>

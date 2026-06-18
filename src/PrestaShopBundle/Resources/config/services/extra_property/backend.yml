@@ -53,6 +53,38 @@ services:
       $writer: '@PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyWriterInterface'
       $shopContext: '@PrestaShop\PrestaShop\Core\Context\ShopContext'
 
+  # ─── BO CQRS handlers for ExtraPropertyDefinition management ────────────────
+
+  prestashop.adapter.extra_property.query_handler.get_extra_property_definition_for_editing:
+    class: 'PrestaShop\PrestaShop\Adapter\ExtraProperty\QueryHandler\GetExtraPropertyDefinitionForEditingHandler'
+    autoconfigure: true
+    arguments:
+      $prefix: '%database_prefix%'
+
+  prestashop.adapter.extra_property.command_handler.add_extra_property_definition:
+    class: 'PrestaShop\PrestaShop\Adapter\ExtraProperty\CommandHandler\AddExtraPropertyDefinitionHandler'
+    autoconfigure: true
+    arguments:
+      $prefix: '%database_prefix%'
+
+  prestashop.adapter.extra_property.command_handler.edit_extra_property_definition:
+    class: 'PrestaShop\PrestaShop\Adapter\ExtraProperty\CommandHandler\EditExtraPropertyDefinitionHandler'
+    autoconfigure: true
+    arguments:
+      $prefix: '%database_prefix%'
+
+  prestashop.adapter.extra_property.command_handler.delete_extra_property_definition:
+    class: 'PrestaShop\PrestaShop\Adapter\ExtraProperty\CommandHandler\DeleteExtraPropertyDefinitionHandler'
+    autoconfigure: true
+    arguments:
+      $prefix: '%database_prefix%'
+
+  prestashop.adapter.extra_property.command_handler.toggle_extra_property_definition_display:
+    class: 'PrestaShop\PrestaShop\Adapter\ExtraProperty\CommandHandler\ToggleExtraPropertyDefinitionDisplayHandler'
+    autoconfigure: true
+    arguments:
+      $prefix: '%database_prefix%'
+
   # ─── Admin API extra properties service ──────────────────────────────────────
 
   PrestaShopBundle\ApiPlatform\ExtraProperties\ExtraPropertiesApiService:
