@@ -17,11 +17,75 @@ class BackUrlProviderTest extends TestCase
         $backUrlProvider = new BackUrlProvider();
 
         $actualResult = $backUrlProvider->getBackUrl(
-            new Request([
-                'back' => 'http%3A%2F%2Flocalhost',
-            ])
+            new Request(
+                ['back' => 'http%3A%2F%2Flocalhost'],
+                [],
+                [],
+                [],
+                [],
+                ['HTTP_HOST' => 'localhost']
+            )
         );
 
         $this->assertEquals('http://localhost', $actualResult);
+    }
+
+    /**
+     * @dataProvider provideBackUrls
+     */
+    public function testItDropsOnlyNonHttpSchemes(string $backUrl, string $expected)
+    {
+        $backUrlProvider = new BackUrlProvider();
+
+        $actualResult = $backUrlProvider->getBackUrl(
+            new Request(
+                ['back' => rawurlencode($backUrl)],
+                [],
+                [],
+                [],
+                [],
+                ['HTTP_HOST' => 'localhost.org']
+            )
+        );
+
+        $this->assertEquals($expected, $actualResult);
+    }
+
+    public static function provideBackUrls(): iterable
+    {
+        yield 'relative url stays' => [
+            '/admin-dev/index.php?controller=AdminCustomers&conf=4',
+            '/admin-dev/index.php?controller=AdminCustomers&conf=4',
+        ];
+
+        yield 'bare relative url stays' => [
+            'index.php?controller=AdminProducts',
+            'index.php?controller=AdminProducts',
+        ];
+
+        yield 'absolute url on the same host stays' => [
+            'http://localhost.org/admin-dev/index.php/sell/customers/2/view',
+            'http://localhost.org/admin-dev/index.php/sell/customers/2/view',
+        ];
+
+        yield 'external http url stays' => [
+            'https://dashboard.example/control',
+            'https://dashboard.example/control',
+        ];
+
+        yield 'protocol relative url stays' => [
+            '//dashboard.example/control',
+            '//dashboard.example/control',
+        ];
+
+        yield 'javascript scheme is dropped' => [
+            'javascript:alert(document.cookie)',
+            '',
+        ];
+
+        yield 'data scheme is dropped' => [
+            'data:text/html,<script>alert(1)</script>',
+            '',
+        ];
     }
 }
