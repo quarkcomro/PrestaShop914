@@ -2261,6 +2261,216 @@
         <target>seconds</target>
         <note>File: src/PrestaShopBundle/Form/Admin/AdvancedParameters/AdminAPI/ApiClientType.php [Line: 102]</note>
       </trans-unit>
+      <trans-unit id="f2ec2e902790597cd33564578ce53588">
+        <source>Extra property definitions</source>
+        <target>Extra property definitions</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="c59045872e5a1422e514a5b360bf0929">
+        <source>New extra property</source>
+        <target>New extra property</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="08b5c9d3af75fe2b5cf4d93f97d5e500">
+        <source>Editing extra property &quot;%name%&quot;</source>
+        <target>Editing extra property &quot;%name%&quot;</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="1a434befae3f49ae09347ded52032f6f">
+        <source>Entity</source>
+        <target>Entity</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="e55f75a29310d7b60f7ac1d390c8ae42">
+        <source>Module</source>
+        <target>Module</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="7e9982311d69d66d38809e5d85377a08">
+        <source>Property name</source>
+        <target>Property name</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="d742cb277ac01a0fc2738a3394b0b33b">
+        <source>Field type</source>
+        <target>Field type</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="5d113f2038d289f391614c39043629e8">
+        <source>Scope</source>
+        <target>Scope</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="bd28e252e9294ab7d258ee7fc309dda8">
+        <source>SQL index</source>
+        <target>SQL index</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="6f6cb72d544962fa333e2e34ce64f719">
+        <source>Size</source>
+        <target>Size</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="31ce3cdcd67850870b616f75b555bbc5">
+        <source>Default value</source>
+        <target>Default value</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="db974238714ca8de634a7ce1d083a14f">
+        <source>API</source>
+        <target>API</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="d359c6df99b25183d81f7d728b71de0e">
+        <source>Form</source>
+        <target>Form</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="5835bab1ade0060909e31a06af2e2cde">
+        <source>Front</source>
+        <target>Front</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="9763cb99c738d8b7a8cb226c5b2b33b5">
+        <source>Display in front-office</source>
+        <target>Display in front-office</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="ad9196a6e4102c5fdd25a64578b96921">
+        <source>Display in API</source>
+        <target>Display in API</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="fc757c63f36b3722d3afd2e84c848c60">
+        <source>Display in BO form</source>
+        <target>Display in BO form</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="ea2e823477ee96cecc2c28544c50bbfc">
+        <source>Required in form</source>
+        <target>Required in form</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="aa9526cba3693c00b421b2b03fd8da1f">
+        <source>Label wording</source>
+        <target>Label wording</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="0916335e96b4b12d0c0a036f846d2304">
+        <source>Label domain</source>
+        <target>Label domain</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="5ce8a079c118442c06c1de9996d4cefd">
+        <source>Description wording</source>
+        <target>Description wording</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="f39370eb8b2eb694286dd7d5a11c5fbc">
+        <source>Description domain</source>
+        <target>Description domain</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="88afc834597e983a83077522bb57d7a6">
+        <source>Validator</source>
+        <target>Validator</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="9a5b74805d54022ebf8553672f02abde">
+        <source>Symfony form type</source>
+        <target>Symfony form type</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="bc0be0b5df24325a2fda7f4e5bd1cd75">
+        <source>Form position</source>
+        <target>Form position</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="9decd6db29df6439aa9650ac66dcdde1">
+        <source>Form options (JSON)</source>
+        <target>Form options (JSON)</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="959427d63f455b11cbba4316c3abef7e">
+        <source>Associated grids (JSON)</source>
+        <target>Associated grids (JSON)</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="f86fba22853d7206ea51d7b742c2ba97">
+        <source>Add new extra property</source>
+        <target>Add new extra property</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="4c74e3c9a0416ea5778085d0733fb08b">
+        <source>Extra properties extend existing entities (products, customers, orders…) with custom fields stored in dedicated database columns.</source>
+        <target>Extra properties extend existing entities (products, customers, orders…) with custom fields stored in dedicated database columns.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="13d8fcb01643db70c2d8651841e5f4be">
+        <source>Properties owned by a module (column &quot;Module&quot; is not empty) are read-only: the module is responsible for registering and removing them.</source>
+        <target>Properties owned by a module (column &quot;Module&quot; is not empty) are read-only: the module is responsible for registering and removing them.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="1ae048f825fc012efb026cc390324900">
+        <source>The API, Form, and Front toggles control where each field is exposed.</source>
+        <target>The API, Form, and Front toggles control where each field is exposed.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="f903a195f9edd7d11b934832d1a72fbf">
+        <source>Field definition</source>
+        <target>Field definition</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="c9e7e869e1c76dfd588f2156071a8e65">
+        <source>Structural fields cannot be changed after creation because they map to a physical database column.</source>
+        <target>Structural fields cannot be changed after creation because they map to a physical database column.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="afcb9c2385b4c362f69f09dcea72ec5c">
+        <source>Labels and descriptions</source>
+        <target>Labels and descriptions</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="b394815602d593d11636c5c1dd71c873">
+        <source>Advanced form integration</source>
+        <target>Advanced form integration</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="9bd32f348e04d39b11bcbcbae33e1008">
+        <source>Are you sure you want to delete the selected item(s)? The SQL column will be kept.</source>
+        <target>Are you sure you want to delete the selected item(s)? The SQL column will be kept.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="f2b7b29551069fb6dba414498d3fc8b0">
+        <source>Delete + drop column</source>
+        <target>Delete + drop column</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="9a733a9c5f0e527a8b7ade8320b54a26">
+        <source>Are you sure? This will also permanently DROP the SQL column and all its data.</source>
+        <target>Are you sure? This will also permanently DROP the SQL column and all its data.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="6cebce27fb1175e93c88571f85e98f7b">
+        <source>Are you sure you want to delete the selected item(s)? The SQL columns will be kept.</source>
+        <target>Are you sure you want to delete the selected item(s)? The SQL columns will be kept.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="4e90098f6a3395b32da930f2467d73a0">
+        <source>Delete selected + drop SQL columns</source>
+        <target>Delete selected + drop SQL columns</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="ac638f83a4e55db3a66a9bc62fd9a344">
+        <source>Are you sure? This will also permanently DROP the SQL columns and all their data.</source>
+        <target>Are you sure? This will also permanently DROP the SQL columns and all their data.</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
+      <trans-unit id="694d77664575fb0b446ef89342fbc71d">
+        <source>Entity name</source>
+        <target>Entity name</target>
+        <note>File: ExtraPropertyDefinition</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>

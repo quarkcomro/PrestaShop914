@@ -16,6 +16,9 @@ Lets any module register **typed extra fields** on existing PrestaShop entities 
 | Validation | `src/Core/ExtraProperty/Validation/` |
 | BO form integration | `src/Core/ExtraProperty/Form/` |
 | BO grid integration | `src/Core/ExtraProperty/Grid/` |
+| BO definition management domain | `src/Core/Domain/ExtraProperty/` |
+| BO definition management handlers | `src/Adapter/ExtraProperty/` |
+| BO definition management UI | `src/PrestaShopBundle/Controller/Admin/Configure/AdvancedParameters/ExtraPropertyDefinitionController.php`, `src/PrestaShopBundle/Form/Admin/Configure/AdvancedParameters/ExtraPropertyDefinition/` |
 | Admin API service | `src/PrestaShopBundle/ApiPlatform/ExtraProperties/ExtraPropertiesApiService.php` |
 | Legacy + FO hooks | `classes/module/Module.php`, `classes/ObjectModel.php`, `src/Adapter/Presenter/AbstractLazyArray.php` |
 | Registry table DDL | `install-dev/data/db_structure.sql` (`ps_extra_property_definition`) |
@@ -79,15 +82,18 @@ The Smarty/array index key is `extra_properties` (snake_case), and only present 
 - **Two-tier service wiring.** `common.yml` (FO+BO): repository, cached read decorator, reader, writer, validator. `backend.yml` (BO-only): schema manager (DDL, needs logger), registry, form services, API service — registration/DDL only happen back-office. In FO the `WriterInterface` aliases the plain repository (no writes, no cache invalidation).
 - **`CachedExtraPropertyDefinitionRepository` implements BOTH read and write interfaces** over one filesystem cache pool; every write invalidates. The registry itself is uncached and gets the cached repo injected as its writer.
 - **The registry refuses destructive schema changes** on an already-registered property (type/scope change, STRING size decrease, NULL→NOT NULL, ENUM value removal) — those require unregister + re-register. Non-destructive drift (default change, size increase, nullable relax, enum addition) is reconciled onto the live column via `ALTER TABLE … MODIFY COLUMN`.
+- **The Back Office registry UI manages only core-owned definitions** (`module_name IS NULL`). Module-owned definitions remain visible in the grid but edit/delete/toggle actions reject them, because modules are still the source of truth for their own registered fields.
+- **BO definition edits preserve structural fields.** The edit command only changes mutable metadata (`display_*`, labels/descriptions, validator, form type/options, `associated_forms`, `associated_grids`). Entity, property, type, scope, SQL index, size and default value are shown read-only because changing them implies schema changes that must go through unregister/register.
+- **BO definition handlers re-use `ExtraPropertyRegistryInterface::register()`** instead of writing SQL directly. Handlers rebuild an `ExtraPropertyDefinition` from the current DB row plus editable overrides, then delegate to the registry so cache invalidation and schema reconciliation stay centralized.
 - **Grouped value shape everywhere.** Reader returns / writer accepts `[moduleKey => [propertyName => value]]` (`'_core'` for core fields). For lang scope, `langId = null` yields `[id_lang => value]` arrays (BO/API edit-all-langs), an int yields a scalar (FO).
 - **`ExtraPropertiesBag`** is the single lazy resolver for both `ObjectModel::$extra_properties` and FO lazy arrays; it dirty-tracks writes. ObjectModel persists modified values in `add()`/`update()` via `persistExtraProperties()`. FO arrays opt in via `AbstractLazyArray::initExtraPropertiesBag()` (Product, Category, Manufacturer, Supplier, Store, Order, OrderDetail, OrderReturn, Cart). FO vs BO is **auto-detected** inside `createForEntity()` via `Context::isFrontOfficeContext()` (fallback `_PS_FRONT_DIR_`): FO reads see only `display_front = 1` fields, BO/CLI/API see all — so native `$entity->extra_properties` access is FO-safe with no module code.
 - **Identifier safety contract.** The `ExtraPropertyDefinition` constructor validates `entityName`, `propertyName` and the computed storage column as SQL identifiers (≤64 chars), so DDL consumers embed them in SQL without re-validating. `entityName` is normalized to snake_case (`tableize()`) at construction.
 
 ## Status & roadmap
 
-- **Admin API integration is incomplete.** `ExtraPropertiesApiService` exists and is DI-wired but is **not yet invoked** by the serialization pipeline — being reworked under [#41543](https://github.com/PrestaShop/PrestaShop/issues/41543) (+ definitions via API [#41542](https://github.com/PrestaShop/PrestaShop/issues/41542)). There is **no CQRS domain** (`src/Core/Domain/ExtraProperty`) nor Adapter layer, despite earlier drafts.
+- **Admin API integration is incomplete.** `ExtraPropertiesApiService` exists and is DI-wired but is **not yet invoked** by the serialization pipeline — being reworked under [#41543](https://github.com/PrestaShop/PrestaShop/issues/41543) (+ definitions via API [#41542](https://github.com/PrestaShop/PrestaShop/issues/41542)).
 - **Module uninstall cleanup is not automatic** — modules must call `unregisterExtraProperty($definition, dropData: true)` themselves.
-- Open sub-issues: advanced form placement via `property_path` [#41425], native no-code BO management panel [#41426], multishop handling [#41568], automated tests [#41541], validation hardening [#41544], example module [#41428], docs [#41429], security review [#41640], translation scanner support [#41725], cart entity [#41424].
+- Open sub-issues: advanced form placement via `property_path` [#41425], multishop handling [#41568], automated tests [#41541], validation hardening [#41544], docs [#41429], security review [#41640], translation scanner support [#41725], cart entity [#41424].
 
 ## Canonical examples
 
@@ -95,6 +101,8 @@ The Smarty/array index key is `extra_properties` (snake_case), and only present 
 - `src/Core/ExtraProperty/Schema/ExtraPropertySchemaManager.php` — dynamic table/column DDL (mirrors base-table PK)
 - `src/Core/ExtraProperty/Value/ExtraPropertiesBag.php` — lazy grouped bag shared by ObjectModel + FO
 - `src/Core/ExtraProperty/Schema/ColumnDefinitionMapper.php` — ExtraPropertyType → SQL column fragment
+- `src/PrestaShopBundle/Controller/Admin/Configure/AdvancedParameters/ExtraPropertyDefinitionController.php` — BO registry CRUD page
+- `src/Core/Grid/Definition/Factory/ExtraPropertyDefinitionGridDefinitionFactory.php` — BO registry grid definition
 
 ## Related
 
