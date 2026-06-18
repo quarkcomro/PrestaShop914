@@ -91,6 +91,11 @@ class CountryType extends AbstractType
             ->add('call_prefix', TextType::class, [
                 'required' => true,
                 'label' => $this->translator->trans('Call prefix', [], 'Admin.International.Feature'),
+                'constraints' => [
+                    new TypedRegex([
+                        'type' => TypedRegex::TYPE_CALL_PREFIX,
+                    ]),
+                ],
             ])
             ->add('default_currency', CurrencyChoiceType::class, [
                 'required' => false,
