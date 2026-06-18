@@ -5643,6 +5643,7 @@ class ProductCore extends ObjectModel
      */
     private static function computeUnitPriceRatio(array $productRow, int $combinationId, int $quantity, Context $context): float
     {
+        // First, we get the unit price without tax saved in the database
         $baseUnitPrice = 0.0;
         if (isset($productRow['unit_price'])) {
             // Unit price is supposed to be in DB and accessible in the row
@@ -5655,37 +5656,34 @@ class ProductCore extends ObjectModel
             $baseUnitPrice = $baseUnitPrice + $combination->unit_price_impact;
         }
 
+        // If there is none, nothing to calculate
         if ($baseUnitPrice == 0) {
             return 0;
         }
 
-        // Finally, we apply the currency rate
-        $defaultCurrencyId = Currency::getDefaultCurrencyId();
-        $currencyId = Validate::isLoadedObject($context->currency) ? (int) $context->currency->id : $defaultCurrencyId;
-        if ($currencyId !== $defaultCurrencyId) {
-            $baseUnitPrice = Tools::convertPrice($baseUnitPrice, $currencyId);
-        }
-
-        // Compute price ratio based on initial product price and initial unit price (without taxes, group discount, cart rules)
+        // Now, we get a basic price of this product without tax, no specific prices, in default currency, like the unit price
         $noSpecificPrice = null;
-        $baseProductPrice = Product::getPriceStatic(
+        $address = Address::initialize($context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}, true);
+        $baseProductPrice = Product::priceCalculation(
+            (int) $context->shop->id,
             (int) $productRow['id_product'],
-            false,
             $combinationId,
-            6,
-            null,
-            false,
-            false,
+            (int) $address->id_country,
+            (int) $address->id_state,
+            $address->postcode,
+            (int) Configuration::get('PS_DEFAULT_CURRENCY'),
+            (int) Group::getCurrent()->id,
             $quantity,
             false,
-            null,
-            null,
-            null,
-            $noSpecificPrice,
+            6,
+            false,
+            false,
             true,
+            $noSpecificPrice,
             false
         );
 
+        // And we calculate the precise ratio
         return $baseProductPrice / $baseUnitPrice;
     }
 
